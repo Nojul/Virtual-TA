@@ -6,7 +6,7 @@ from rag_engine import get_ta_response
 
 st.set_page_config(
     page_title="Assistant Virtuel INF1900",
-    page_icon="🤖",
+    page_icon="TA",
     layout="wide"
 )
 
@@ -19,13 +19,13 @@ def init_resources():
 vector_db = init_resources()
 
 with st.sidebar:
-    st.header("📚 Chargé de Lab Virtuel INF1900")
+    st.header("Chargé de Lab Virtuel INF1900")
     st.markdown("---")
     st.markdown("**Liens Rapides :**")
     st.markdown("- [Site du Cours INF1900](https://cours.polymtl.ca/inf1900/)")
     st.markdown("- [Moodle](https://moodle.polymtl.ca/)")
 
-st.title("🤖 Chargé de Lab Virtuel INF1900")
+st.title("Chargé de Lab Virtuel INF1900")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -39,12 +39,12 @@ if prompt := st.chat_input("Ex: Comment initialiser le UART sur le ATmega?"):
     st.session_state.messages.append({"role": "user", "content": prompt})
 
     if vector_db:
-        with st.spinner("🔍 Recherche dans la documentation..."):
+        with st.spinner("Recherche dans la documentation..."):
             response_text, source_docs = get_ta_response(prompt, vector_db)
         
         with st.chat_message("assistant"):
             st.markdown(response_text)
-            with st.expander("📚 Sources consultées"):
+            with st.expander("Sources consultées"):
                 for i, doc in enumerate(source_docs):
                     source = doc.metadata.get('source', 'Inconnu')
                     st.markdown(f"**Source {i+1}:** `{source}`")
